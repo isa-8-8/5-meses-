@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title></title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    overflow:hidden;
+
+    touch-action:auto;
+
+    font-family:sans-serif;
+
+    background-image:
+    linear-gradient(
+        rgba(255,245,248,.55),
+        rgba(255,235,242,.55)
+    ),
+    url("https://i.postimg.cc/ry973Df9/Collage-A4-San-Valentin-Recuerdos-Romantico-Beige-(1).jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+}
+
+canvas{
+    display:block;
+}
+
+.texto{
+
+    position:absolute;
+
+    top:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    pointer-events:none;
+
+    z-index:2;
+
+    text-shadow:
+    0 0 15px rgba(0,0,0,.4);
+}
+
+
+
+
+
+/* =========================
+   CARTA
+========================= */
+
+.letterPage{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(255,245,248,0.88);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:1s cubic-bezier(.22,1,.36,1);
+
+    z-index:10;
+}
+
+.card{
+
+    width:88%;
+
+    max-width:430px;
+
+max-height:85vh;
+
+overflow-y:auto;
+
+-webkit-overflow-scrolling:touch;
+
+    background:rgba(255,255,255,0.45);
+
+    backdrop-filter:blur(18px);
+
+    padding:30px;
+
+    border-radius:32px;
+
+    border:1px solid rgba(255,255,255,.35);
+
+    box-shadow:
+    0 15px 50px rgba(0,0,0,0.12),
+    inset 0 1px 1px rgba(255,255,255,.4);
+
+    text-align:center;
+
+    transform:translateY(60px) scale(.9);
+
+    transition:1s cubic-bezier(.22,1,.36,1);
+}
+
+.card h1{
+
+    color:#ff5d88;
+
+    margin-bottom:20px;
+
+    font-size:32px;
+}
+
+.card p{
+
+    color:#666;
+
+    line-height:1.9;
+
+    font-size:17px;
+}
+
+
+
+
+
+/* =========================
+   PLAYER PREMIUM
+========================= */
+
+.player{
+
+    margin-top:28px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    background:rgba(255,255,255,.45);
+
+    padding:18px;
+
+    border-radius:28px;
+
+    border:1px solid rgba(255,255,255,.35);
+
+    backdrop-filter:blur(16px);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.08),
+    inset 0 1px 1px rgba(255,255,255,.4);
+}
+
+
+
+
+
+.vinyl{
+
+    width:92px;
+
+    height:92px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        #444 12%,
+        #111 13%,
+        #111 24%,
+        #222 25%,
+        #111 40%,
+        #000 75%
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    animation:
+    spin 4s linear infinite;
+
+    animation-play-state:paused;
+
+    flex-shrink:0;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.28);
+}
+
+
+
+
+
+.cover{
+
+    width:38px;
+
+    height:38px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid white;
+}
+
+
+
+
+
+.musicInfo{
+
+    flex:1;
+}
+
+
+
+
+
+.musicInfo h3{
+
+    color:#ff5d88;
+
+    font-size:18px;
+
+    margin-bottom:4px;
+}
+
+
+
+
+
+.musicInfo p{
+
+    color:#888;
+
+    font-size:13px;
+
+    margin-bottom:14px;
+}
+
+
+
+
+
+.controls{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+}
+
+
+
+
+
+#playBtn{
+
+    width:54px;
+
+    height:54px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        145deg,
+        #ff7ca4,
+        #ff4f83
+    );
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    flex-shrink:0;
+
+    box-shadow:
+    0 8px 20px rgba(255,93,136,.35);
+
+    transition:.25s;
+}
+
+
+
+
+
+#playBtn:active{
+
+    transform:scale(.92);
+}
+
+
+
+
+
+.progressContainer{
+
+    flex:1;
+}
+
+
+
+
+
+.timeRow{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:6px;
+}
+
+
+
+
+
+#current,
+#duration{
+
+    font-size:11px;
+
+    color:#777;
+
+    min-width:32px;
+
+    text-align:center;
+
+    font-variant-numeric:tabular-nums;
+}
+
+
+
+
+
+#progress{
+
+    width:100%;
+
+    height:7px;
+
+    appearance:none;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+        to right,
+        #ff5d88 0%,
+        #ff5d88 0%,
+        rgba(255,255,255,.5) 0%,
+        rgba(255,255,255,.5) 100%
+    );
+
+    backdrop-filter:blur(10px);
+
+    outline:none;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:.2s;
+}
+
+
+
+
+
+#progress::-webkit-slider-runnable-track{
+
+    height:7px;
+
+    border-radius:50px;
+}
+
+
+
+
+
+#progress::-webkit-slider-thumb{
+
+    appearance:none;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:white;
+
+    border:3px solid #ff5d88;
+
+    margin-top:-5px;
+
+    box-shadow:
+    0 0 12px rgba(255,93,136,.45),
+    0 2px 8px rgba(0,0,0,.15);
+
+    transition:.2s;
+}
+
+
+
+
+
+#progress:hover::-webkit-slider-thumb{
+
+    transform:scale(1.12);
+}
+
+
+
+
+
+#progress::-webkit-slider-thumb{
+
+    appearance:none;
+
+    width:16px;
+
+    height:16px;
+
+    border-radius:50%;
+
+    background:white;
+
+    border:3px solid #ff5d88;
+
+    box-shadow:
+    0 2px 8px rgba(0,0,0,.2);
+}
+
+
+
+
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+
+
+
+/* =========================
+   BOTÓN
+========================= */
+
+.closeBtn{
+
+    margin-top:25px;
+
+    border:none;
+
+    background:#ff5d88;
+
+    color:white;
+
+    padding:13px 25px;
+
+    border-radius:18px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 20px rgba(255,93,136,.25);
+}
+
+.closeBtn:hover{
+
+    transform:scale(1.05);
+}
+.love-timer{
+position:absolute;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:center;
+z-index:20;
+}
+
+.time-box{
+background:rgba(255,255,255,.35);
+backdrop-filter:blur(12px);
+border-radius:18px;
+padding:10px;
+min-width:60px;
+text-align:center;
+color:white;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+.time-box span{
+display:block;
+font-size:20px;
+font-weight:bold;
+}
+
+.time-box p{
+margin-top:3px;
+font-size:12px;
+}
+.lockScreen{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:15px;
+z-index:20;
+}
+
+.heartLock{
+font-size:90px;
+animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.15);}
+}
+
+.lockScreen h2{
+color:white;
+text-shadow:0 0 10px rgba(0,0,0,.3);
+}
+
+#passwordInput{
+padding:12px 20px;
+border:none;
+border-radius:20px;
+text-align:center;
+font-size:16px;
+}
+
+#unlockBtn{
+padding:12px 25px;
+border:none;
+border-radius:20px;
+background:#ff5d88;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="love-timer">
+
+    <div class="time-box">
+        <span id="years">0</span>
+        <p>Años</p>
+    </div>
+
+    <div class="time-box">
+        <span id="months">0</span>
+        <p>Meses</p>
+    </div>
+
+    <div class="time-box">
+        <span id="days">0</span>
+        <p>Días</p>
+    </div>
+
+    <div class="time-box">
+        <span id="hours">0</span>
+        <p>Horas</p>
+    </div>
+
+    <div class="time-box">
+        <span id="minutes">0</span>
+        <p>Min</p>
+    </div>
+
+    <div class="time-box">
+        <span id="seconds">0</span>
+        <p>Seg</p>
+    </div>
+
+</div>
+<div id="lockScreen" class="lockScreen">
+
+    <div class="heartLock">❤️</div>
+
+    <h2>Nuestra fecha especial</h2>
+
+    <input
+    type="password"
+    id="passwordInput"
+    placeholder="Ingresa la contraseña">
+
+    <button id="unlockBtn">
+        Desbloquear
+    </button>
+
+</div>
+
+
+
+
+<!-- =========================
+     CARTA
+========================= -->
+
+<div class="letterPage" id="letterPage">
+
+    <div class="card" id="card">
+
+        <h1>💌 Para ti</h1>
+
+        <p>
+Hoy cumplimos 5 meses mi amor, han sido 5 meses tan hermosos, llenos de recuerdos bonitos, risas, momentos tiernos y mágicos. Cada recuerdo contigo se siente especial, porque eres tú quien les da esa luz y esa magia tan única ✨
+        </p>
+        <p>En verdad estoy muy agradecido de que hayas llegado a mi vida, porque desde tu llegada todo se siente más bonito, más especial. Todo mejora cuando estás a mi lado.</p>
+        <p>Una vez leí que la herencia de los padres suelen ser riquezas o bienes materiales, pero la herencia de Dios es una mujer hermosa por fuera y por dentro… y hoy puedo decir que Dios me dio una bendición tan hermosa contigo ❤️</p>
+        <p>Siempre daré lo mejor de mí para cuidarte, para darte tranquilidad y crear un lugar donde siempre te sientas amada, segura, en paz y protegida.</p>
+        <p>Estos 5 meses han sido muy hermosos, y se siente como si lleváramos toda una vida conociéndonos y creando recuerdos que nunca quisiera olvidar y puedo decir que cada vez que te conozco más, me enamoro más y más de ti. Realmente solo tú puedes hacer especiales incluso los días tristes o difíciles. 
+        
+        <p>Amo, tu bondad, tu paciencia, tu ternura, tu voz, tu forma de ser y tu cariño, realmente amo todo de ti, y sé que cada día que pase me iré enamorando aún más de ti ♥️ </p>
+        <p>Y si te confieso algo… me encanta lo que siento cuando estoy contigo. Eres mi sueño hecho realidad, mi oración que después de mucho tiempo fue respondida con tu llegada ♥️</p>
+        <p>Quiero pasar el resto de mis días contigo, creando recuerdos, amándote con todo mi corazón y mi alma, celebrando cada mes y cada año juntos. Y quizá pueda sonar raro o atrevido, pero realmente deseo que algún día podamos formar un hogar juntos ♥️</p>
+        <p>Te amo muchísimo, mi amor. Gracias por amarme, cuidarme, hacerme feliz y, sobre todo, por hacerme el hombre más afortunado de este mundo ♥️</p>
+
+
+
+
+
+        <!-- =========================
+             PLAYER PREMIUM
+        ========================= -->
+
+        <div class="player">
+
+            <div class="vinyl">
+
+                <img
+              src="https://i.postimg.cc/Z0kKv027/7759fb2a7ddf71a3577eab6bbf683e79.png"
+                class="cover">
+
+            </div>
+
+
+
+
+
+            <div class="musicInfo">
+
+                <h3>para tu mi vida hermosa <3✨</h3>
+
+                <p>Artista</p>
+
+
+
+
+
+                <div class="controls">
+
+                    <button id="playBtn">
+                        ▶
+                    </button>
+
+
+
+
+
+                    <div class="progressContainer">
+
+                        <div class="timeRow">
+
+                            <span id="current">
+                                0:00
+                            </span>
+
+                            <span id="duration">
+                                0:00
+                            </span>
+
+                        </div>
+
+
+
+
+
+                        <input
+                        type="range"
+                        id="progress"
+                        value="0"
+                        min="0"
+                        max="100">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <audio id="audio">
+
+                <source
+                src="https://files.catbox.moe/qjl0w4.mp3"
+                type="audio/mpeg">
+
+            </audio>
+
+        </div>
+
+
+
+
+
+        <button class="closeBtn" id="closeBtn">
+            Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+
+<script type="module">
+
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160/build/three.module.js';
+
+
+
+
+
+/* =========================
+   ESCENA
+========================= */
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+    45,
+    window.innerWidth/window.innerHeight,
+    0.1,
+    1000
+);
+
+camera.position.set(0,0.3,6);
+
+const renderer = new THREE.WebGLRenderer({
+    antialias:true,
+    alpha:true
+});
+
+renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+);
+
+renderer.setPixelRatio(
+    window.devicePixelRatio
+);
+
+renderer.shadowMap.enabled = true;
+
+renderer.outputColorSpace =
+THREE.SRGBColorSpace;
+
+document.body.appendChild(renderer.domElement);
+
+
+
+
+
+/* =========================
+   LUCES
+========================= */
+
+const ambient =
+new THREE.AmbientLight(
+    0xffffff,
+    1.7
+);
+
+scene.add(ambient);
+
+
+
+
+
+const light =
+new THREE.DirectionalLight(
+    0xffffff,
+    2
+);
+
+light.position.set(5,5,5);
+
+scene.add(light);
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   CARTA
+========================= */
+
+const letterPage =
+document.getElementById(
+    "letterPage"
+);
+
+const card =
+document.getElementById(
+    "card"
+);
+
+const closeBtn =
+document.getElementById(
+    "closeBtn"
+);
+
+closeBtn.onclick = ()=>{
+
+    letterPage.style.opacity = "0";
+
+    letterPage.style.pointerEvents =
+    "none";
+
+    card.style.transform =
+    "translateY(60px) scale(.9)";
+};
+
+
+
+
+
+/* =========================
+   PLAYER JS
+========================= */
+
+const audio =
+document.getElementById("audio");
+
+const vinyl =
+document.querySelector(".vinyl");
+
+const playBtn =
+document.getElementById("playBtn");
+
+const progress =
+document.getElementById("progress");
+
+const current =
+document.getElementById("current");
+
+const duration =
+document.getElementById("duration");
+
+
+
+
+
+function formatTime(time){
+
+    const minutes =
+    Math.floor(time / 60);
+
+    const seconds =
+    Math.floor(time % 60);
+
+    return `${minutes}:${
+        seconds < 10
+        ? '0'+seconds
+        : seconds
+    }`;
+}
+
+
+
+
+
+playBtn.addEventListener(
+'click',
+()=>{
+
+    if(audio.paused){
+
+        audio.play();
+
+    }else{
+
+        audio.pause();
+    }
+
+});
+
+
+
+
+
+audio.addEventListener(
+'play',
+()=>{
+
+    playBtn.innerHTML = '❚❚';
+
+    vinyl.style.animationPlayState =
+    "running";
+
+});
+
+
+
+
+
+audio.addEventListener(
+'pause',
+()=>{
+
+    playBtn.innerHTML = '▶';
+
+    vinyl.style.animationPlayState =
+    "paused";
+
+});
+
+
+
+
+
+audio.addEventListener(
+'loadedmetadata',
+()=>{
+
+    duration.innerHTML =
+    formatTime(audio.duration);
+
+});
+
+
+
+
+
+audio.addEventListener(
+'timeupdate',
+()=>{
+
+    const percent =
+
+    (audio.currentTime /
+    audio.duration) * 100;
+
+
+
+
+
+    progress.value = percent;
+
+
+
+
+
+  progress.style.background =
+
+`linear-gradient(
+    to right,
+    #ff5d88 0%,
+    #ff5d88 ${percent}%,
+    rgba(255,255,255,.45) ${percent}%,
+    rgba(255,255,255,.45) 100%
+)`;
+
+
+
+
+
+    current.innerHTML =
+
+    formatTime(audio.currentTime);
+
+});
+
+
+
+
+
+progress.addEventListener(
+'input',
+()=>{
+
+    audio.currentTime =
+
+    (progress.value / 100)
+    * audio.duration;
+
+});
+
+
+
+
+
+/* =========================
+   ABRIR
+========================= */
+
+
+
+
+
+
+
+/* =========================
+   ROTAR
+========================= */
+
+let dragging = false;
+
+let prevX = 0;
+let prevY = 0;
+
+window.addEventListener(
+'pointerdown',
+(e)=>{
+
+    dragging = true;
+
+    prevX = e.clientX;
+    prevY = e.clientY;
+
+});
+
+
+
+
+
+window.addEventListener(
+'pointermove',
+(e)=>{
+
+    if(!dragging) return;
+
+    const dx =
+    e.clientX - prevX;
+
+    const dy =
+    e.clientY - prevY;
+
+   
+
+    prevX = e.clientX;
+    prevY = e.clientY;
+
+});
+
+
+
+
+
+window.addEventListener(
+'pointerup',
+()=>{
+
+    dragging = false;
+
+});
+
+
+
+
+
+/* =========================
+   ANIMACIÓN
+========================= */
+
+function animate(){
+
+    requestAnimationFrame(animate);
+    renderer.render(
+        scene,
+        camera
+    );
+
+}
+
+animate();
+
+
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+window.addEventListener(
+'resize',
+()=>{
+
+    camera.aspect =
+    window.innerWidth /
+    window.innerHeight;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+
+});
+const startDate = new Date("2026-01-07T00:00:00");
+
+function updateLoveTimer(){
+
+const now = new Date();
+
+const diff = now - startDate;
+
+const years = Math.floor(diff / (1000*60*60*24*365));
+let months = now.getMonth() - startDate.getMonth() +
+             (now.getFullYear() - startDate.getFullYear()) * 12;
+
+if (now.getDate() < startDate.getDate()) {
+    months--;
+}
+let days;
+
+if (now.getDate() >= startDate.getDate()) {
+    days = now.getDate() - startDate.getDate();
+} else {
+    const lastMonth = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        0
+    ).getDate();
+
+    days = lastMonth - startDate.getDate() + now.getDate();
+}
+const hours = Math.floor(diff / (1000*60*60)) % 24;
+const minutes = Math.floor(diff / (1000*60)) % 60;
+const seconds = Math.floor(diff / 1000) % 60;
+
+document.getElementById("years").textContent = years;
+document.getElementById("months").textContent = months;
+document.getElementById("days").textContent = days;
+document.getElementById("hours").textContent = hours;
+document.getElementById("minutes").textContent = minutes;
+document.getElementById("seconds").textContent = seconds;
+
+}
+
+updateLoveTimer();
+setInterval(updateLoveTimer,1000);
+const PASSWORD = "7/1/2026";
+
+document
+.getElementById("unlockBtn")
+.addEventListener(
+"click",
+()=>{
+
+const value =
+document.getElementById(
+"passwordInput"
+).value;
+
+if(value === PASSWORD){
+
+document.getElementById(
+"lockScreen"
+).style.display = "none";
+
+letterPage.style.opacity = "1";
+letterPage.style.pointerEvents = "all";
+card.style.transform =
+"translateY(0px) scale(1)";
+
+}else{
+
+alert("Contraseña incorrecta ❤️");
+
+}
+
+});
+</script>
+
+</body>
+</html>
